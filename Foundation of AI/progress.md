@@ -19,6 +19,7 @@ Check a box when you can explain the concept in your own words and solve a fresh
 - [ ] Derive the chain rule from conditional probability.
 - [ ] Explain why Bayesian-network factorization requires conditional-independence assumptions.
 - [ ] Count conditional-table parameters and explain the four-binary-chain result of 7 versus 15.
+- [ ] Count parameters for word-sequence models with full dependence, previous-m-words, Markov, and independence assumptions.
 - [ ] Distinguish chain, fork, and collider behavior (supplementary extension).
 
 ## Markov decision processes
@@ -26,6 +27,7 @@ Check a box when you can explain the concept in your own words and solve a fresh
 - [ ] Define transition probabilities, rewards, policies, returns, and the Markov assumption.
 - [ ] Explain each term in fixed-policy and optimal Bellman equations.
 - [ ] Calculate an action's expected return, including wall self-transitions and terminal conventions.
+- [ ] Recognize when a policy's equations have no solution (the line-world contradiction U(0)=−10+U(0)).
 - [ ] Perform value-iteration updates and explain the conditions behind convergence.
 - [ ] Derive the coin-game recurrence and solve targets 3 and 4 from boundary values.
 
@@ -47,6 +49,25 @@ Check a box when you can explain the concept in your own words and solve a fresh
 - [ ] Derive the logistic gradient and carry out one numerical update with the correct sign.
 - [ ] Relate ascent on log-likelihood to descent on cross-entropy.
 - [ ] Derive the learning-rate condition for f(x)=x² and explain its limits.
+
+## Regularization and Newton's method
+
+- [ ] Write the logistic probabilities and gradient in vector form: p=σ(Xβ), ∇ℓ=Xᵀ(y−p).
+- [ ] Derive the decision boundary βᵀx=0 and explain why it is linear.
+- [ ] Explain why separable data makes unregularized logistic regression fail to converge, and how a penalty fixes it.
+- [ ] Derive the Newton root-finding update from the tangent line and run it for √2.
+- [ ] Turn minimization into root finding of f′; compare Newton with gradient descent.
+- [ ] Show that one Newton step solves linear regression from any start.
+- [ ] Explain why to use np.linalg.solve instead of inverting the Hessian.
+
+## Neural networks and backpropagation
+
+- [ ] Write z=Wx+b for a layer and state every weight and bias dimension.
+- [ ] Show that stacked linear layers collapse to one linear model.
+- [ ] Define ReLU, sigmoid, GeLU, and SiLU, and choose an output activation for a task.
+- [ ] Derive ∂L/∂b^[2] and ∂L/∂W^[2] for the 4–3–1 sigmoid network with MSE loss.
+- [ ] Derive ∂L/∂b^[1] by tracing the chain b1^[1]→z1^[1]→a1^[1]→z^[2]→ŷ→L.
+- [ ] Extend the pattern to ∂L/∂W^[1]=δ^[1]xᵀ and carry out one numerical update.
 
 ## Learning log
 

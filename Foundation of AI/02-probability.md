@@ -126,6 +126,36 @@ For `A→B→C→D`, each variable has two outcomes. P(A) needs one number, such
 
 Without the chain's independence assumptions there are `2⁴=16` assignments, requiring 15 independent probabilities. The reduction from 15 to 7 comes from the model's constraints, not from discarding entries arbitrarily.
 
+### Sentences: why the count explodes
+
+The lecture applied this counting to sentence generation. Let X1, X2, X3 be the first three words, with vocabulary sizes K1=3 ({I, got, my}), K2=4, and K3=10. With no independence assumptions, the chain rule gives `P(X1)P(X2|X1)P(X3|X1,X2)`, needing:
+
+`(K1−1) + K1(K2−1) + K1K2(K3−1) = 2 + 9 + 108 = 119 = K1K2K3 − 1`.
+
+The sum telescopes to `K1K2K3−1`, the unrestricted-joint count. The chain rule alone saves nothing. With a realistic vocabulary of about 10⁶ words at every position, an n-word sentence needs `(10⁶)ⁿ−1` parameters, far too many to estimate.
+
+Each assumption removes parents and shrinks the tables:
+
+| Assumption | Factorization | Parameters (all K_i = K) |
+|---|---|---|
+| Complete dependence | every word depends on all earlier words | `Kⁿ−1` |
+| Previous m words only | `P(Xi \| X_{i−m},…,X_{i−1})` for i>m | about `(n−m)K^m(K−1)` for the later words |
+| Previous word only (Markov chain) | `P(Xi \| X_{i−1})` | `(K−1)+(n−1)K(K−1)` |
+| Complete independence | `P(Xi)` | `n(K−1)` |
+
+For the m-word model, the first m words keep full dependence on everything before them. From word m+1 on, each conditions only on the m words immediately preceding it. With n=6 and m=3:
+
+```text
+P(X1)          → K1−1
+P(X2|X1)       → K1(K2−1)
+P(X3|X1,X2)    → K1K2(K3−1)
+P(X4|X1,X2,X3) → K1K2K3(K4−1)
+P(X5|X2,X3,X4) → K2K3K4(K5−1)
+P(X6|X3,X4,X5) → K3K4K5(K6−1)
+```
+
+Choosing m moves the model along a spectrum, from complete independence (cheap but ignores context) to complete dependence (expressive but impossible to store or learn). This is the idea behind n-gram language models; in practice m is chosen experimentally.
+
 ## Chain, fork, and collider: CS188 extension
 
 For these isolated three-node graphs, the path rules are:

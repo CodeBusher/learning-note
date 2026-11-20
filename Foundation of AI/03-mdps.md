@@ -66,6 +66,21 @@ Suppose North is blocked, so its 0.8 probability keeps the agent in s. The sidew
 
 With γ=1 and boundary values U(W)=1 and U(E)=0, this becomes `0.2U(s)=0.06`, so U(s)=0.3. The self-transition appears in the equation because hitting a wall still consumes a step. These boundary values use the second reward convention described above.
 
+### Worked failure: a policy that never terminates
+
+Policy equations do not always have a solution. In the lecture's 1-D line world, positions run from −3 to 3. Terminals are −3 (SFO, utility 100) and 3 (SJC, utility 20); every other step costs −5. The agent starts at 0 (Mountain View). From s, it moves to s−2 with probability 0.8 or to s+2 with probability 0.2. From ±2, it returns to 0.
+
+Starting from 0, a move of ±2 only ever reaches even positions: −2, 0, 2. The terminals are odd, so the agent never reaches them. Write the equations anyway:
+
+```text
+U(0)  = −5 + 0.8U(−2) + 0.2U(2)
+U(−2) = −5 + U(0)
+U(2)  = −5 + U(0)
+⇒ U(0) = −5 + 0.8(−5+U(0)) + 0.2(−5+U(0)) = −10 + U(0).
+```
+
+`0=−10` is a contradiction, so no finite utility exists. The agent pays −5 forever, and its true return is −∞. When a linear system for a policy has no solution, check whether that policy can ever reach a terminal state.
+
 ## When value iteration converges
 
 A common change measure is the **infinity norm**:

@@ -13,7 +13,9 @@ The chapters introduce notation before using it, explain the reasoning behind fo
 | [Markov Decision Processes](03-mdps.md) | Define policies and returns; build Bellman equations; calculate utilities |
 | [Linear Algebra and Optimization](04-math-for-ml.md) | Interpret vectors and gradients; derive least squares; explain convexity and rank |
 | [Machine Learning and Classification](05-classification.md) | Understand generalization; derive logistic likelihood and gradient updates |
-| [Worked Review](practice.md) | Follow solved examples across all five chapters |
+| [Regularization and Newton's Method](06-newtons-method.md) | Vectorize logistic regression; fix non-convergence with a penalty; derive and apply Newton steps |
+| [Neural Networks and Backpropagation](07-neural-networks.md) | Build layers with correct dimensions; see why activations matter; derive gradients by the chain rule |
+| [Worked Review](practice.md) | Follow solved examples across all seven chapters |
 | [Study Progress](progress.md) | Track concepts you can explain and apply independently |
 
 ## How to use these notes

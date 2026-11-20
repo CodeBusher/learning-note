@@ -1,6 +1,6 @@
 # Worked Review — Foundation of AI
 
-These added teaching examples connect the five chapters. Each includes the reasoning and result; you can optionally cover the solution before trying it. Chapter links lead to fuller definitions and derivations.
+These added teaching examples connect the seven chapters. Each includes the reasoning and result; you can optionally cover the solution before trying it. Chapter links lead to fuller definitions and derivations.
 
 ## 1. Search: trace the frontier and check the guarantee
 
@@ -64,11 +64,24 @@ For f(x)=x², descent gives `x_{k+1}=(1−2α)x_k`. After k steps, `x_k=(1−2α
 
 At α=1, the multiplier is −1 and any nonzero start oscillates. At α=0.1 it is 0.8 and the magnitude shrinks each step. A start at zero stays there regardless of α, which is why the condition is stated for every initial value.
 
+## 10. Newton's method: one root, one minimum
+
+Find √3 as the root of `h(x)=x²−3`, starting at x0=2. The update is `x−(x²−3)/(2x)`. One step gives `2−1/4=1.75`, and a second gives `1.75−0.0625/3.5≈1.73214`. The true value is 1.73205.
+
+To minimize `f(β)=½(2β−6)²`, note `f′=2(2β−6)` and `f″=4`. From any β0, one Newton step gives `β0−2(2β0−6)/4=3`, the exact minimizer, because f is quadratic. Gradient descent with α=0.1 from β0=0 gives 0, 1.2, 1.92, … approaching 3 geometrically. See [Regularization and Newton's Method](06-newtons-method.md).
+
+## 11. Neural networks: shapes, collapse, and one gradient
+
+A network has 5 inputs, a hidden layer of 2 units, and 1 output. Then W^[1] is 2×5, b^[1] is 2×1, W^[2] is 1×2, and b^[2] is 1×1. That is `10+2+2+1=15` parameters.
+
+Without activations, ŷ=W^[2](W^[1]x+b^[1])+b^[2] equals a single linear model with weights `W^[2]W^[1]` (1×5) and bias `W^[2]b^[1]+b^[2]`.
+
+With sigmoid units and loss (ŷ−y)², suppose ŷ=0.8, y=0, and a^[1]=[0.5,1]ᵀ. Then `δ^[2]=2(0.8)(0.8)(0.2)=0.256`, and `∂L/∂W^[2]=δ^[2]a^[1]ᵀ=[0.128, 0.256]`. Both gradients are positive, so descent lowers both weights, reducing ŷ toward the label 0. See [Neural Networks and Backpropagation](07-neural-networks.md).
+
 ## Sources and references
 
 **Primary:** Prof. Nadim Saad, *CS 5100 Foundations of Artificial Intelligence*, Northeastern University, Silicon Valley Campus. These independent study summaries are based on student-provided lecture notes; they are not official course publications.
 
 **Supplementary:** [UC Berkeley CS188 Online Textbook](https://inst.eecs.berkeley.edu/~cs188/textbook/).
-
 
 CS188 extensions and added teaching examples are supplementary explanations, not claims about what was taught in the Northeastern lectures.

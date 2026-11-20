@@ -96,6 +96,8 @@ For logistic regression, `∇²ℓ=−XᵀWX`, where W is diagonal with entries 
 
 Convexity does not ensure a finite optimum exists. With perfectly separable unregularized data, increasing coefficient magnitudes can drive correct-class probabilities toward 1 without reaching them at finite β. A penalty such as a positive squared norm on all coefficients prevents unlimited growth and changes the optimization objective.
 
+The lectures return to this problem in [Regularization and Newton's Method](06-newtons-method.md), which also derives the vectorized gradient, the linear decision boundary, and a second-order alternative to gradient ascent.
+
 ## Sources and references
 
 **Primary:** Prof. Nadim Saad, *CS 5100 Foundations of Artificial Intelligence*, Northeastern University, Silicon Valley Campus. These independent study summaries are based on student-provided lecture notes; they are not official course publications.
