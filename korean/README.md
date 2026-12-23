@@ -1,6 +1,8 @@
 # 한국어 · Korean
 
-**Start here → [Lesson 001 · Reading 아 and 어](lessons/001-hangul.md)**
+**[Resume Day 1 practice](lessons/day-01-speaking.md) · [《梦响年代》第 7 集预习](dramas/tantara-07.md)**
+
+**Hangul track → [Lesson 001 · Reading 아 and 어](lessons/001-hangul.md)**
 
 The goal is to follow everyday conversations, understand short drama clips and speak comfortably while traveling. Use [the study log](progress.md) to resume after a break. Lesson numbers follow learning progress, so a session can span several days.
 
