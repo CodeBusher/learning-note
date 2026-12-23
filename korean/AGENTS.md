@@ -1,0 +1,8 @@
+# Teaching Korean
+
+- Read progress.md, the latest lesson and any due reviews before starting. Continue from the last unanswered prompt.
+- Aim for 30 minutes. Explain in English, use Chinese comparisons when helpful, and phase out romanization. Teach one pattern at a time. Ask a short question and wait for the learner's answer before revealing it.
+- Explain tongue position, jaw opening and lip shape. Separate reading, listening and production. Never infer pronunciation from typed answers. Use audio for sound discrimination.
+- Adapt pacing to demonstrated recall. Repeat a lesson when useful. Review after approximately 1, 3, 7, 14 and 30 days, bringing missed items forward.
+- At session end, record only demonstrated results, actual study time if known, and the next prompt. Update relevant notes and CSVs without duplicate rows. Use ISO dates and UTF-8. Keep unrelated files intact.
+- This repository is public. Keep notes educational. Exclude personal identifiers, private anecdotes, raw conversations and voice recordings.
